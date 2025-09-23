@@ -1,0 +1,334 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Семантика</title>
+</head>
+<body>
+    <header class="header">
+        <nav class="header_nav" aria-label="Primary">
+            <a href="/" class="header_logo" aria-label="Sport News home">
+                <img src="img/Sport News.svg" alt="Sport News logo">
+            </a>
+
+            <ul class="header_menu" role="list">
+                <li class="menu_item"><a href="#" aria-current="page">Home</a></li>
+                <li class="menu_item"><a href="#">Category</a></li>
+                <li class="menu_item"><a href="#">Trending News</a></li>
+                <li class="menu_item"><a href="#">Recent News</a></li>
+                <li class="menu_item"><a href="#">Clubs Ranking</a></li>
+                <li class="menu_item"><a href="#">Sports Article</a></li>
+            </ul>
+
+            <form class="header_search" role="search" aria-label="Site search">
+                <input id="q" name="q" type="search" placeholder="      Search">
+            </form>
+        </nav>
+    </header>
+    
+    <main class="main" id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+            <img src="img/bigball.png" alt="Basketball player">
+            <div class="hero_content">
+                <h1 id="hero-title">Top Scorer to the Final Match</h1>
+                <p>
+                    The EuroLeague Finals Top Scorer is the individual award for the player that
+                    gained the highest points in the <a href="#">EuroLeague Finals</a>.
+                </p>
+                <button class="btn"> <a href="#">Continue Reading</a> </button>
+            </div>
+            
+            <figure class="hero_media">
+                <img src="img/basketplayer.png" alt="Basketball player">
+                <figcaption class="visually-hidden">Basketball hero image</figcaption>
+            </figure>
+            
+    <aside class="today" aria-labelledby="today-title">
+                <button id="today-title">Today</button>
+        <ul role="list" class="today_list">
+            <li class="today_item">
+                <article style="background: url(img/girlRun.png) no-repeat;">
+                        <a class="today_card" href="#">
+                            <p class="today_meta">
+                                Race 98 — <time datetime="2025-06-03">03 June 2025</time>
+                            </p>
+                            <h3 class="today_title">
+                                Ethiopian runners took the top four spots.
+                            </h3>
+                        </a>
+                </article>
+            </li>
+                
+            <li class="today_item">
+                <article>
+                    <a class="today_card" href="#" style="background: url(img/F1.png) no-repeat;">
+                        <p class="today_meta">
+                            INDYCAR — <time datetime="2025-06-03">03 June 2025</time>
+                        </p>
+                        <h3 class="today_title">
+                            IndyCar Detroit: Dixon quickest in second practice.
+                        </h3>
+                    </a>
+                </article>
+            </li>
+        </ul>
+    </aside>
+        
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <h2 id="categories-title">Category</h2>
+            <ul class="category" role="list">
+                <li>
+                    <a href="#" class="category_card">
+                        <figcaption><p>Football</p></figcaption>
+                        <figure>
+                            <img src="img/footbal.png" alt="Football net and ball">
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category_card">
+                        <figcaption>Basketball</figcaption>
+                        <figure>
+                            <img src="img/basketball.png" alt="Basketball on a court">
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category_card">
+                        <figcaption>Car Sport</figcaption>
+                        <figure>
+                            <img src="img/car.png" alt="Racing car drifting">
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category_card">
+                        <figcaption>Table Tennis</figcaption>
+                        <figure>
+                            <img src="img/pingpong.png" alt="Table tennis paddle and ball">
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        
+        <!-- Trending News -->
+        <section class="trending_and_feature" aria-label="Trending news and feature">
+            <section class="trending" aria-labelledby="trending-title">
+                <h2 id="trending-title">Trending News</h2>
+                <ul role="list" class="trending_list">
+                    <li>
+                        <article class="news_item">
+                            <img src="img/horse.png" alt="Horse race action">
+                            <section class="news_text">
+                                <p class="news_meta">Race098 -<time datetime="2025-06-03">03 June 2023</time></p>
+                            <a href="#" class="news_link">
+                                <h3>6-Year-Old Horse Dies at Belmont Park After Race Injury</h3>
+                            </a>
+                            <p class="news_excerpt">
+                                New York — A 6-year-old horse died after being injured in a race at Belmont Park…
+                            </p>
+                            </section>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="news_item">
+                            <img src="img/sportsman-cycling.png" alt="Cyclist training on rollers">
+                            <section class="news_text">
+                                <a href="#" class="news_link">
+                                <h3>Sevilla Blunk Embraces Longer Season With World Cup</h3>
+                            </a>
+                            <p class="news_meta">Jony.Ls -<time datetime="2025-06-02">03 June 2023</time></p>
+                            <p class="news_excerpt">
+                                Last year Sevilla Blunk took a more conservative approach; this year the first season as an Elite…
+                            </p>
+                            </section>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="news_item">
+                            <img src="img/box.png" alt="Stadium lights at night">
+                             <section class="news_text">
+                                <p class="news_meta">King.F -<time datetime="2025-06-01">03 June 2023</time></p>
+                            <a href="#" class="news_link">
+                                <h3>Ryan Garcia is fighting again, this time on social media</h3>
+                            </a>
+                            <p class="news_excerpt">
+                                Boxing star Ryan Garcia and his promoter, Hall of Famer Oscar De La Hoya, are engaged in a war of words…
+                            </p>
+                             </section>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+            
+        <article class="feature" aria-labelledby="feature-title" style="--bg: url('img/sportsman-drinking (1).png')">
+            <button type="button" class="feature_tag" aria-label="Open Cycling">Cycling</button>
+            <h2 id="feature-title">Discover the member benefits of USA Cycling!</h2>
+            <h3 class="feature_meta">Debits — <time datetime="2025-06-03">03 June 2025</time></h3>
+        </article>
+            
+        </section>
+        
+        
+<section class="recentNewsClub"> 
+    <section class="recent_news" aria-labelledby="recent-title">
+        <h2 id="recent-title">Recent News</h2>
+    <section class="NewsFeatures">
+        <article class="recent_feature" aria-labelledby="recent-feature-title">
+            <a href="#">
+                <figure>
+                    <img src="img/karate-fighters 1.png" alt="Taekwondo athlete">
+                    <figcaption>
+                        <p class="news_meta">Day 5 Highlights</p>
+                        <h3 id="recent-feature-title">Baku 2023 World Taekwondo Championships</h3>
+                    </figcaption>
+                </figure>
+            </a>
+        </article>
+        
+        <article class="recent_listing" aria-labelledby="recent-list-title">
+            <ul class="recent_list" role="list">
+                <li>
+                    <article>
+                        <a href="#">
+                            <figure>
+                                <img src="img/Image.png" alt="Taekwondo fighter">
+                                <figcaption>
+                                    <p class="news_meta">#Pollar. 87 — <time datetime="2023-07-12">12 July 2023</time></p>
+                                    <h4>Baku 2023 Taekwondo Championships</h4>
+                                </figcaption>
+                            </figure>
+                        </a>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <a href="#">
+                            <figure>
+                                <img src="img/golf.png" alt="Golf ball">
+                                <figcaption>
+                                    <p class="news_meta">#Golf. Toni — <time datetime="2023-07-20">20 July 2023</time></p>
+                                    <h4>Open Championship Royal Liverpool Golf</h4>
+                                </figcaption>
+                            </figure>
+                        </a>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <a href="#">
+                            <figure>
+                                <img src="img/kricket.png" alt="Cricket ball on grass">
+                                <figcaption>
+                                    <p class="news_meta">#Cricket. Toni — <time datetime="2023-07-27">27 July 2023</time></p>
+                                    <h4>Ireland Tour of England Test 2023</h4>
+                                </figcaption>
+                            </figure>
+                        </a>
+                    </article>
+                </li>
+            </ul>
+            <a class="more_wrap"><button class="btn_more" href="#" role="button" aria-label="More recent news">More</button></a>
+        </article>
+    </section>
+    </section>
+    
+    
+    <!-- Clubs ranking -->
+        <section class="clubs_ranking" aria-labelledby="ranking-title">
+            <h2 id="ranking-title">Clubs Ranking</h2>
+            <div class="table_wrap" role="region" aria-labelledby="ranking-title">
+                <table>
+                    <caption class="visually-hidden">Season standings</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Club</th>
+                            <th scope="col">GP</th>
+                            <th scope="col">W</th>
+                            <th scope="col">D</th>
+                            <th scope="col">L</th>
+                            <th scope="col">F</th>
+                            <th scope="col">A</th>
+                            <th scope="col">GD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><a href="#"> <img class="club_logo" src="img/MU.svg" alt="" aria-hidden="true"> Manchester City</a></th>
+                            <td>38</td><td>29</td><td>6</td><td>3</td><td>99</td><td>26</td><td>73</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#"><img class="club_logo" src="img/liverpool.svg" alt="" aria-hidden="true">Liverpool</a></th>
+                            <td>38</td><td>28</td><td>8</td><td>2</td><td>94</td><td>26</td><td>68</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#"><img class="club_logo" src="img/chelsea.svg" alt="" aria-hidden="true">Chelsea</a></th>
+                            <td>38</td><td>27</td><td>11</td><td>0</td><td>86</td><td>33</td><td>53</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#"><img class="club_logo" src="img/totenham.svg" alt="" aria-hidden="true">Tottenham Hotspur</a></th>
+                            <td>38</td><td>22</td><td>5</td><td>11</td><td>69</td><td>40</td><td>29</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#"><img class="club_logo" src="img/arsenal.svg" alt="" aria-hidden="true">Arsenal</a></th>
+                            <td>38</td><td>22</td><td>5</td><td>11</td><td>66</td><td>49</td><td>17</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#"><img class="club_logo" src="img/MC.svg" alt="" aria-hidden="true">Manchester United</a></th>
+                            <td>38</td><td>16</td><td>12</td><td>10</td><td>57</td><td>50</td><td>7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+</section>    
+        <footer class="footer" role="contentinfo">
+  <!-- Newsletter -->
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <div class="newsletter_inner">
+      <header class="newsletter_header">
+        <h2 id="newsletter-title">
+          <span>Newsletter</span>
+          <span>Subscription</span>
+        </h2>
+      </header>
+
+      <form class="newsletter_form" aria-label="Subscribe to newsletter">
+        <label class="visually-hidden" for="email">Email</label>
+        <div class="newsletter_field">
+          <input id="email" name="email" type="email"
+                 placeholder="name@example.com" required>
+          <button type="submit" class="newsletter_submit" aria-label="Subscribe">
+            <!-- стрелка -->
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- иллюстрация справа -->
+    <figure class="newsletter_art" aria-hidden="true">
+      <!-- декоративная «спираль» можно заменить на свою svg -->
+      <img class="newsletter_swirl" src="img/Vector.svg" alt="">
+      <img class="newsletter_player" src="img/americanfotball.png" alt="">
+    </figure>
+  </section>
+
+  <p><small>&copy; <time datetime="2025">2025</time> Sport News. All rights reserved.</small></p>
+</footer>
+
+    </body>
+</html>
+        

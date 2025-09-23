@@ -1,0 +1,902 @@
+@charset "UTF-8";
+/* ========== Tokens ========== */
+/* ========== Base / Reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans";
+  color: #0f172a;
+  background: #FFF;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Общие контейнеры секций */
+header.header,
+main.main > section,
+footer.footer {
+  width: min(1200px, 92vw);
+  margin-inline: auto;
+}
+
+/* Карточные поверхности */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+/* Заголовки секций */
+main.main section > h2 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  margin: 48px 0 20px;
+}
+
+/* ========== Header ========== */
+.header {
+  padding-block: 16px;
+}
+
+.header_nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.header_logo img {
+  width: 160px;
+  height: auto;
+}
+
+.header_menu {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.header_menu a {
+  color: #0f172a;
+  font-weight: 200;
+}
+.header_menu [aria-current=page] {
+  color: #0f172a;
+}
+
+.header_search {
+  display: flex;
+  flex-direction: row;
+}
+.header_search input {
+  background: url("img/Lupa.svg") no-repeat 10px center;
+  width: 110px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background-color: #B8C2CE;
+  color: white;
+  cursor: pointer;
+}
+.header_search input::-moz-placeholder {
+  justify-content: center;
+  color: #fff;
+}
+.header_search input::placeholder {
+  justify-content: center;
+  color: #fff;
+}
+
+/* ========== Hero + Today ========== */
+/* HERO (flex-only) */
+/* ===== HERO только на flex и отступах ===== */
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 32px 0;
+  overflow: visible; /* чтобы перекрытия не обрезались */
+}
+
+/* 1) Бледный мяч — это первый IMG в .hero (никаких псевдо-элементов)  */
+.hero > img:first-of-type {
+  position: absolute;
+  filter: grayscale(1) contrast(0.95);
+  pointer-events: none; /* не мешает кликам */
+}
+
+/* 2) Левая колонка с текстом */
+.hero_content {
+  flex: 1 1 640px;
+  max-width: 760px;
+  z-index: 1; /* достаточен для обычной раскладки */
+}
+.hero_content h1 {
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1.2rem + 3.9vw, 5rem);
+  color: #0f172a;
+}
+.hero_content p {
+  margin: 0 0 18px;
+  max-width: 56ch;
+  color: #6b7280;
+}
+.hero_content .btn, .hero_content button.btn {
+  display: inline-block;
+  background: #111827;
+  color: #fff;
+  width: 190px;
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: 0;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+  cursor: pointer;
+  text-decoration: none;
+}
+.hero_content button.btn a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.hero_media {
+  flex: 0 0 auto;
+  margin: clamp(12px, 2vw, 24px) 0 0 clamp(-140px, -10vw, -80px);
+}
+
+.hero_media img {
+  width: clamp(520px, 44vw, 820px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 36px rgba(15, 23, 42, 0.1));
+  background: transparent;
+  border-radius: 0;
+}
+
+.today {
+  flex: 0 0 360px;
+  max-width: 360px;
+  padding: 16px;
+}
+.today #today-title {
+  display: inline-block;
+  border: 0;
+  background: #E1E8F0;
+  color: #B8C2CE;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 3px;
+  margin: 4px 0 12px;
+  width: 100px;
+}
+.today .today_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.today .today_item article {
+  display: flex;
+}
+.today .today_card {
+  background: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  min-height: 240px;
+  padding: 14px;
+  border-radius: 12px;
+  color: #111827;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.today .today_card .today_meta, .today .today_card .today_title {
+  position: relative;
+  z-index: 1;
+}
+.today .today_card .today_meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(17, 24, 39, 0.85);
+}
+.today .today_card .today_title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #0f172a;
+  max-width: 200px;
+}
+
+@media (max-width: 992px) {
+  .today {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+  .today .today_card {
+    min-height: 220px;
+  }
+}
+@media (max-width: 576px) {
+  .today .today_card {
+    min-height: 200px;
+  }
+}
+/* ========== Categories ========== */
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Лента категорий */
+}
+.categories h2 {
+  margin: 0 0 12px;
+}
+.categories .category {
+  display: flex;
+  flex-wrap: wrap; /* чтобы не ломалось на узких экранах */
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* один элемент */
+  /* ссылка-карточка */
+  /* у 2-й и 4-й категорий — сначала картинка, потом подпись */
+  /* подпись */
+  /* картинка */
+}
+.categories .category li {
+  display: flex;
+  flex: 1 1 260px; /* ширина карточки ~ 260–300px */
+  max-width: 280px; /* чтобы было ровно 4 в ряд на десктопе */
+}
+.categories .category .category_card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  text-decoration: none; /* убираем «фиолетовый» линк */
+  color: #111827;
+}
+.categories .category li:nth-child(2) .category_card,
+.categories .category li:nth-child(4) .category_card {
+  flex-direction: column-reverse;
+}
+.categories .category figcaption {
+  width: 100%;
+  min-height: 96px;
+  background: #EBEEF3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "SequelSansVFBody", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #6B7280; /* как на макете — серый */
+  text-align: center;
+}
+.categories .category figure {
+  width: 100%;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden; /* скругляем саму фотографию */
+}
+.categories .category figure img {
+  display: block;
+  width: 100%;
+  height: 280px; /* единая высота */
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+/* Адаптив: по 2–3 в ряд на меньших экранах */
+@media (max-width: 1200px) {
+  .categories .category li {
+    flex: 1 1 45%;
+    max-width: none;
+  }
+}
+@media (max-width: 768px) {
+  .categories .category li {
+    flex: 1 1 100%;
+  }
+}
+/* ========== Trending + Feature ========== */
+/* ====== Общая подложка секции ====== */
+.trending_and_feature {
+  /* панель */
+  background: #EBEEF3; /* та самая серая подложка */
+  border-radius: 16px;
+  /* сетка можно оставить (или flex) — здесь ок */
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  margin-top: 100px;
+  margin-bottom: 100px;
+}
+
+/* ====== Trending слева: убираем «свои» карточки ====== */
+.trending {
+  padding: 20px;
+}
+.trending #trending-title {
+  margin: 0 0 14px;
+}
+.trending .trending_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0; /* разделители дадут ритм */
+}
+.trending .news_item {
+  /* убираем белые карточки/тени */
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 16px 0;
+  display: flex;
+  gap: 14px;
+  /* разделительная линия между элементами */
+  border-bottom: 1px solid #e5e7eb;
+}
+.trending .trending_list > li:first-child .news_item {
+  padding-top: 0;
+}
+.trending .trending_list > li:last-child .news_item {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.trending .news_item img {
+  width: 220px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.trending .news_text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.trending .news_text .news_meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+.trending .news_text .news_link {
+  color: inherit;
+  text-decoration: none;
+}
+.trending .news_text h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.trending .news_text .news_excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ====== Feature справа: фон не повторяется, затемнение и контент снизу ====== */
+.feature {
+  position: relative;
+  min-height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  /* картинка приходит из inline-переменной */
+  --bg: none;
+  background: center/cover no-repeat var(--bg);
+  /* лёгкое затемнение поверх фото */
+  /* бейдж */
+  /* текст внизу */
+}
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+}
+.feature .feature_tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-weight: 700;
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+  cursor: pointer;
+  z-index: 1;
+}
+.feature #feature-title, .feature .feature_meta {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  z-index: 1;
+  color: #fff;
+  margin: 0;
+}
+.feature .feature_meta {
+  bottom: 120px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.feature #feature-title {
+  bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 900;
+  line-height: 1.15;
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
+}
+
+/* ====== Адаптив (при желании) ====== */
+@media (max-width: 992px) {
+  .trending_and_feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .feature {
+    min-height: 420px;
+  }
+}
+/* ========== Recent News (left feature + right list) ========== */
+/* ===== Ряд: Recent News (слева) + Clubs Ranking (справа) ===== */
+.recentNewsClub {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+/* левая колонка */
+.recent_news {
+  flex: 0 0 560px; /* ширина блока Recent как в макете */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* внутри Recent: тизер + список рядом */
+.NewsFeatures {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* большой тизер слева */
+.recent_feature {
+  border-radius: 16px;
+}
+
+.recent_feature figure {
+  margin: 0;
+  position: relative;
+}
+
+.recent_feature img {
+  width: 100%;
+  height: 350px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  border-radius: 16px;
+}
+
+.recent_feature figcaption {
+  position: relative;
+  bottom: 95px;
+  background: linear-gradient(#E3C79F, #b29c7d);
+  color: #fff;
+  padding: 12px;
+  border-radius: 0px 0px 16px 16px;
+}
+
+.recent_feature .news_meta {
+  margin: 0 0 6px;
+  opacity: 0.9;
+}
+
+.recent_feature h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+/* список справа (серая карточка) */
+.recent_listing {
+  background: #EBEEF3;
+  height: 350px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  padding: 16px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent_listing .recent_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent_listing .recent_list > li {
+  list-style: none;
+} /* на всякий случай */
+.recent_listing li article a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recent_listing figure {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.recent_listing figure img {
+  width: 64px;
+  height: 64px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+
+.recent_listing figcaption .news_meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.recent_listing figcaption h4 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+/* кнопка "More" — под текстовой колонкой, на одном ребре */
+.recent_listing .more_wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.recent_listing .btn_more {
+  border: 0;
+  border-radius: 5px;
+  background: #B8C2CE;
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100px;
+}
+
+/* ===== Правая колонка: компактная таблица ===== */
+.clubs_ranking {
+  flex: 1 1 520px; /* заметно уже, чтобы поместилась справа */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clubs_ranking .table_wrap {
+  background: #EBEEF3;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.clubs_ranking table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.clubs_ranking thead th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+  background: transparent;
+}
+
+.clubs_ranking tbody th, .clubs_ranking tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  text-align: left;
+}
+
+/* логотип + название — одна линия по центру */
+.clubs_ranking tbody th a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.clubs_ranking .club_logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: block;
+}
+
+.clubs_ranking tbody tr:hover {
+  background: #f7f7f8;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1024px) {
+  .recentNewsClub {
+    flex-direction: column;
+  }
+  .recent_news, .clubs_ranking {
+    flex: 1 1 auto;
+  }
+  .NewsFeatures {
+    flex-direction: column;
+  }
+  .recent_feature {
+    width: 100%;
+  }
+  .recent_listing .more_wrap {
+    padding-left: 0;
+  } /* на мобиле оставим кнопку по левому краю */
+}
+/* ========== Footer (newsletter + pagination + social + nav) ========== */
+/* утилита для скрытой подписи */
+.visually-hidden {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ===== Newsletter ===== */
+.newsletter {
+  background: #EBEEF3;
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* левая колонка */
+.newsletter_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+  z-index: 1;
+  max-width: 640px;
+  margin-left: 80px;
+}
+
+.newsletter_header h2 {
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+  color: #111827;
+}
+.newsletter_header h2 span:last-child {
+  color: #6B7280;
+  display: block;
+}
+
+/* инпут + кнопка в одном ряду */
+.newsletter_form {
+  width: min(560px, 100%);
+}
+
+.newsletter_field {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.newsletter_field input {
+  flex: 1 1 auto;
+  border: 0;
+  padding: 14px 16px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.newsletter_submit {
+  flex: 0 0 56px;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.newsletter_submit:hover {
+  filter: brightness(1.1);
+}
+.newsletter_submit:active {
+  transform: translateY(1px);
+}
+
+/* правая иллюстрация */
+.newsletter_art {
+  margin: 0;
+  position: relative;
+  min-height: 200px;
+  flex: 0 0 clamp(260px, 36vw, 420px);
+}
+
+.newsletter_swirl {
+  position: absolute;
+  top: -15%;
+  left: 10%;
+  width: clamp(180px, 30vw, 320px);
+  opacity: 0.2;
+}
+
+.newsletter_player {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.footer p {
+  text-align: center;
+}
+
+/* адаптив */
+@media (max-width: 960px) {
+  .newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .newsletter_art {
+    align-self: stretch;
+    width: 100%;
+  }
+  .newsletter_player {
+    width: min(420px, 70%);
+    margin-left: auto;
+  }
+}
+/* ========== Layout rhythm between sections ========== */
+main.main > section {
+  margin-bottom: 40px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 1.1fr 1fr 320px;
+  }
+}
+@media (max-width: 992px) {
+  .header_nav {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "logo search" "menu menu";
+  }
+  .header_nav .header_logo {
+    grid-area: logo;
+  }
+  .header_nav .header_search {
+    grid-area: search;
+    justify-self: end;
+  }
+  .header_nav .header_menu {
+    grid-area: menu;
+    flex-wrap: wrap;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .today {
+    order: 3;
+  }
+  .categories .category_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trending_and_feature {
+    grid-template-columns: 1fr;
+  }
+  .recent_news {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .categories .category_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 576px) {
+  .header_search input {
+    min-width: 0;
+    width: 140px;
+  }
+  .footer .newsletter form {
+    grid-template-columns: 1fr;
+  }
+  .footer .pagination {
+    justify-self: start;
+  }
+}/*# sourceMappingURL=style.css.map */
